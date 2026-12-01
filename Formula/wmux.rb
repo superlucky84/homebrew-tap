@@ -1,7 +1,7 @@
 class Wmux < Formula
   desc "Control tower for AI agent CLI sessions in tmux"
   homepage "https://github.com/superlucky84/wmux"
-  version "0.1.1"
+  version "0.1.2"
   license "MIT"
 
   depends_on :macos
@@ -9,12 +9,12 @@ class Wmux < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/superlucky84/wmux/releases/download/v0.1.1/wmux_0.1.1_darwin_arm64.tar.gz"
-      sha256 "02007fda9b88fd1dfa8ae8f9775d07794b9f4a37437e335483fd095f19c389e0"
+      url "https://github.com/superlucky84/wmux/releases/download/v0.1.2/wmux_0.1.2_darwin_arm64.tar.gz"
+      sha256 "20c7a55cf45eeda55038a801033801377aef0fbc24965a228a61b5cc2cfa4830"
     end
     on_intel do
-      url "https://github.com/superlucky84/wmux/releases/download/v0.1.1/wmux_0.1.1_darwin_amd64.tar.gz"
-      sha256 "4c09095b7e99f3d991785f5122a5a9c95305a17d8c47dca6ab04524a0bd8d7a0"
+      url "https://github.com/superlucky84/wmux/releases/download/v0.1.2/wmux_0.1.2_darwin_amd64.tar.gz"
+      sha256 "d2d1a470a037601e406e0325638e393499f39a8f47a926896b12d2520645557d"
     end
   end
 
@@ -26,7 +26,7 @@ class Wmux < Formula
     <<~EOS
       Start the control daemon (launchd):  brew services start wmux
       Check tmux, the agent CLIs and their logins:  wmux setup
-      Add the tmux popup key (prefix + F12 by default):  wmux keys install
+      Add the tmux popup key (prefix + v by default):  wmux keys install
       wmux never edits your tmux or agent CLI configuration files.
     EOS
   end
