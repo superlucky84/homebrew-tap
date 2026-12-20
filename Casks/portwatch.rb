@@ -1,6 +1,6 @@
 cask "portwatch" do
-  version "0.1.1"
-  sha256 "8b8efa3388393f356920422dfd8b9740d61745ecd1967a15891baef12d8a1e3b"
+  version "0.1.2"
+  sha256 "403a1a3b2a174f148dcafc0f244ae60095ccbe49cee23229ebcb7eff976fb8bf"
 
   url "https://github.com/superlucky84/homebrew-tap/releases/download/portwatch-v#{version}/portwatch-#{version}-arm64.zip"
   name "portwatch"
