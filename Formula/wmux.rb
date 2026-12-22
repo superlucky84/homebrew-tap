@@ -1,7 +1,7 @@
 class Wmux < Formula
   desc "Control tower for AI agent CLI sessions in tmux"
   homepage "https://github.com/superlucky84/wmux"
-  version "0.2.4"
+  version "0.2.6"
   license "MIT"
 
   depends_on :macos
@@ -9,12 +9,12 @@ class Wmux < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/superlucky84/wmux/releases/download/v0.2.4/wmux_0.2.4_darwin_arm64.tar.gz"
-      sha256 "36d384664a5bc8c8fb52978c3689ed04cafe8b337903f5d0df4a9ec2d60c5453"
+      url "https://github.com/superlucky84/wmux/releases/download/v0.2.6/wmux_0.2.6_darwin_arm64.tar.gz"
+      sha256 "45fb85fc5da6a3bfdd08ffe5f67d5969885d6c5cc1ee47f71b376e11d957a39a"
     end
     on_intel do
-      url "https://github.com/superlucky84/wmux/releases/download/v0.2.4/wmux_0.2.4_darwin_amd64.tar.gz"
-      sha256 "49e2d422c951214cae29a17f436a634e37e4fe7d1d0b105aeea9b8909bcad513"
+      url "https://github.com/superlucky84/wmux/releases/download/v0.2.6/wmux_0.2.6_darwin_amd64.tar.gz"
+      sha256 "b98eafb0e1410d8158d1255f3975ef27785d403da706fbd2ee87bc253060734e"
     end
   end
 
