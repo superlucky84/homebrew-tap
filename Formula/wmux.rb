@@ -1,7 +1,7 @@
 class Wmux < Formula
   desc "Control tower for AI agent CLI sessions in tmux"
   homepage "https://github.com/superlucky84/wmux"
-  version "0.2.10"
+  version "0.2.11"
   license "MIT"
 
   depends_on :macos
@@ -9,12 +9,12 @@ class Wmux < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/superlucky84/wmux/releases/download/v0.2.10/wmux_0.2.10_darwin_arm64.tar.gz"
-      sha256 "4a667507439d987df745e074d6751da2f517e9ba29a0d66792c5321205328365"
+      url "https://github.com/superlucky84/wmux/releases/download/v0.2.11/wmux_0.2.11_darwin_arm64.tar.gz"
+      sha256 "270e5db5ac51ade14784e3d6fba330dd60f7e76271ba653926b2e36660fdff48"
     end
     on_intel do
-      url "https://github.com/superlucky84/wmux/releases/download/v0.2.10/wmux_0.2.10_darwin_amd64.tar.gz"
-      sha256 "912926cbcce7ea67bfa61ba8eb0ef4723fb453d373713fb2415b527eb5cfb6e0"
+      url "https://github.com/superlucky84/wmux/releases/download/v0.2.11/wmux_0.2.11_darwin_amd64.tar.gz"
+      sha256 "503fa16ad466ae7e5f47209b1012f6d0340b1cf414a43182351a42a084dbeda2"
     end
   end
 
@@ -22,6 +22,12 @@ class Wmux < Formula
     bin.install "wmux"
     # Posts macOS notifications as wmux; the daemon finds it at ../libexec next to bin/wmux.
     libexec.install "wmux-notifier.app" if File.directory?("wmux-notifier.app")
+  end
+
+  def post_install
+    # The notifier also registers itself before sending if no GUI session is available here.
+    notifier = libexec/"wmux-notifier.app/Contents/MacOS/wmux-notifier"
+    quiet_system notifier.to_s, "--register" if notifier.executable?
   end
 
   def caveats
