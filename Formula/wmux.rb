@@ -1,7 +1,7 @@
 class Wmux < Formula
   desc "Control tower for AI agent CLI sessions in tmux"
   homepage "https://github.com/superlucky84/wmux"
-  version "0.2.14"
+  version "0.2.15"
   license "MIT"
 
   depends_on :macos
@@ -9,17 +9,18 @@ class Wmux < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/superlucky84/wmux/releases/download/v0.2.14/wmux_0.2.14_darwin_arm64.tar.gz"
-      sha256 "e179209aa4e615b2af88babb7cc84db0e01f42606b170b38165240fd2cff3af0"
+      url "https://github.com/superlucky84/wmux/releases/download/v0.2.15/wmux_0.2.15_darwin_arm64.tar.gz"
+      sha256 "b1d510a86ffd84c71db5071f465edb065dc6d9e11ed854cd226a36a52374cf31"
     end
     on_intel do
-      url "https://github.com/superlucky84/wmux/releases/download/v0.2.14/wmux_0.2.14_darwin_amd64.tar.gz"
-      sha256 "9c9d4c648156af73ecb2ca0b4bd641de19c9d1834513c2352ce3ea45a4695a1a"
+      url "https://github.com/superlucky84/wmux/releases/download/v0.2.15/wmux_0.2.15_darwin_amd64.tar.gz"
+      sha256 "ab0428b5128fb458481bcd7f6d8e0c8901d7de7a47179b5c14a324e380cbffbd"
     end
   end
 
   def install
     bin.install "wmux"
+    libexec.install "wmux-duo"
     # Posts macOS notifications as wmux; the daemon finds it at ../libexec next to bin/wmux.
     libexec.install "wmux-notifier.app" if File.directory?("wmux-notifier.app")
   end
